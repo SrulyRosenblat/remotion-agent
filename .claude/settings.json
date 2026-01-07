@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Bash",
+      "Skill",
+      "WebSearch",
+      "WebFetch"
+    ],
+    "deny": [
+      "SSH",
+      "Network"
+    ]
+  },
+  "rules": {
+    "Bash": [
+      {
+        "pattern": "^npm|^npx|^node|^yarn|^pnpm",
+        "allow": true,
+        "description": "Allow Node.js and package manager commands"
+      },
+      {
+        "pattern": "^npx remotion",
+        "allow": true,
+        "description": "Allow Remotion CLI commands"
+      },
+      {
+        "pattern": "^ffmpeg|^ffprobe",
+        "allow": true,
+        "description": "Allow FFmpeg commands for video processing"
+      },
+      {
+        "pattern": "^git",
+        "allow": true,
+        "description": "Allow git commands"
+      },
+      {
+        "pattern": "^ls|^pwd|^cat|^head|^tail",
+        "allow": true,
+        "description": "Allow read-only file system commands"
+      },
+      {
+        "pattern": "rm -rf /|sudo|:(){ :|:;",
+        "allow": false,
+        "description": "Block dangerous commands"
+      }
+    ],
+    "Write": [
+      {
+        "pattern": "src/compositions/**/*.tsx",
+        "allow": true,
+        "description": "Allow composition generation"
+      },
+      {
+        "pattern": "src/components/**/*.tsx",
+        "allow": true,
+        "description": "Allow component generation"
+      },
+      {
+        "pattern": "public/**/*",
+        "allow": true,
+        "description": "Allow asset management"
+      },
+      {
+        "pattern": "/etc/**|/root/**|/usr/**",
+        "allow": false,
+        "description": "Block system file modification"
+      }
+    ]
+  },
+  "settings": {
+    "model": "claude-sonnet-4-20250514",
+    "maxTurns": 100,
+    "enableContextCompaction": true
+  }
+}
